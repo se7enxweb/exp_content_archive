@@ -1,0 +1,44 @@
+{
+    "name": "se7enxweb/exp_content_archive",
+    "description": "Exponential Content Archive: rule sets that move old content out of live sections into dated archive folders (Archive/2024/05, created on demand), optionally set an object state and a section, keep every old URL redirecting, and add year/month archive navigation. Cronjob part and console command with dry run and report.",
+    "type": "exponential-extension",
+    "version": "1.0.0",
+    "keywords": [
+        "Exponential",
+        "extension",
+        "archive",
+        "archiving",
+        "content lifecycle",
+        "cronjob",
+        "url alias",
+        "object state",
+        "navigation"
+    ],
+    "homepage": "https://github.com/se7enxweb/exp_content_archive",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/se7enxweb/exp_content_archive/issues",
+        "source": "https://github.com/se7enxweb/exp_content_archive",
+        "docs": "https://github.com/se7enxweb/exp_content_archive/tree/main/doc",
+        "security": "https://github.com/se7enxweb/exp_content_archive/blob/main/SECURITY.md"
+    },
+    "require": {
+        "php": ">=7.4",
+        "ext-json": "*",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
+    },
+    "suggest": {
+        "se7enxweb/exp_request_shield": "Gives the archive browse pages a per-visitor budget (rules/exp-content-archive.rules)"
+    },
+    "extra": {
+        "exponential": { "status": "supported" },
+        "exponential-extension-name": "exp_content_archive",
+        "ezpublish-legacy-extension-name": "exp_content_archive"
+    }
+}

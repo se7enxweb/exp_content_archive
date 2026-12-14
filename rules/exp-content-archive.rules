@@ -1,0 +1,16 @@
+# exp_content_archive: the archive browse pages for request-shield (https://github.com/se7enxweb/exp_request_shield).
+#
+# Copy this file next to your main rule file (settings/request-shield/) and include it there, after
+# "include exponential.rules":
+#
+#     include     exp-content-archive.rules
+#
+# content_archive/browse is GET only: a page for people (years, months, item lists), so it keeps the browser check
+# of the main rules. The extension takes no POST anywhere, so it adds no allow POST rule: the main rules keep
+# refusing POST there (405). Each page counts what a reader may see, so a per-visitor budget stops a crawler that
+# walks every month of every year in a loop.
+
+[EXP-CA-BUDGET]  limit archivebrowse 1200/hour at **/content_archive/browse/**   # twenty a minute per visitor on average, then 429
+expect GET  /content_archive/browse/news/2024/05                         answered
+expect GET  /content_archive/browse/news  times 40                       answered
+expect POST /content_archive/browse/news                                 405 by EXP-POST   # the extension takes no POST

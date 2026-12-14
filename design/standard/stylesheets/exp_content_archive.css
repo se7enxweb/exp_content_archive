@@ -1,0 +1,54 @@
+/* exp_content_archive: the archive calendar and its item list.
+   Colours come from the site's own custom properties when it has them, else from the current text colour, so the
+   page works in light and dark themes alike. Override the --exp-archive-* properties in your design. */
+.exp-archive,
+.exp-archive-calendar {
+    --exp-archive-gap: var(--a4-space-3, 1rem);
+    --exp-archive-muted: var(--a4-muted, color-mix(in srgb, currentColor 65%, transparent));
+    --exp-archive-line: var(--a4-border, color-mix(in srgb, currentColor 20%, transparent));
+    --exp-archive-accent: var(--a4-accent, LinkText);
+    --exp-archive-radius: var(--a4-radius, 0.375rem);
+}
+.exp-archive {
+    max-width: 72rem;
+    margin: var(--exp-archive-gap) auto calc(var(--exp-archive-gap) * 2);
+    padding: 0 var(--exp-archive-gap);
+    display: grid;
+    grid-template-columns: minmax(12rem, 16rem) 1fr;
+    gap: calc(var(--exp-archive-gap) * 2);
+    align-items: start;
+}
+@media (max-width: 48rem) {
+    .exp-archive { grid-template-columns: 1fr; }
+}
+.exp-archive-calendar {
+    border: 1px solid var(--exp-archive-line);
+    border-radius: var(--exp-archive-radius);
+    padding: var(--exp-archive-gap);
+}
+.exp-archive-calendar__title { font-size: 1.1rem; margin: 0 0 var(--exp-archive-gap); }
+.exp-archive-calendar__years,
+.exp-archive-calendar__months { list-style: none; margin: 0; padding: 0; }
+.exp-archive-calendar__year { margin: 0 0 calc(var(--exp-archive-gap) / 2); font-weight: 600; }
+.exp-archive-calendar__months { margin: 0.25rem 0 0 1rem; font-weight: 400; }
+.exp-archive-calendar__month { margin: 0.125rem 0; }
+.exp-archive-calendar a { color: var(--exp-archive-accent); }
+.exp-archive-calendar a[aria-current="page"] { font-weight: 700; text-decoration: none; }
+.exp-archive-calendar__count {
+    color: var(--exp-archive-muted);
+    font-size: 0.85em;
+    margin-left: 0.35em;
+}
+.exp-archive-calendar__count::before { content: "("; }
+.exp-archive-calendar__count::after { content: ")"; }
+.exp-archive__heading { margin-top: 0; }
+.exp-archive__summary { color: var(--exp-archive-muted); }
+.exp-archive__items { list-style: none; margin: 0; padding: 0; }
+.exp-archive__item {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--exp-archive-gap);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--exp-archive-line);
+}
+.exp-archive__date { color: var(--exp-archive-muted); white-space: nowrap; }
