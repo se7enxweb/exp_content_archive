@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+Updated: a PHP error (a TypeError, for example) while archiving one node is reported as FAILED and the run goes on,
+instead of ending the whole run.
+
 ## 1.0.0
 
 Added: archive rule sets in exp_content_archive.ini: source subtrees, classes, the date per class (a date or

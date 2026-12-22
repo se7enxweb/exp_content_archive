@@ -2,7 +2,7 @@
     "name": "se7enxweb/exp_content_archive",
     "description": "Exponential Content Archive: rule sets that move old content out of live sections into dated archive folders (Archive/2024/05, created on demand), optionally set an object state and a section, keep every old URL redirecting, and add year/month archive navigation. Cronjob part and console command with dry run and report.",
     "type": "exponential-extension",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": [
         "Exponential",
         "extension",
