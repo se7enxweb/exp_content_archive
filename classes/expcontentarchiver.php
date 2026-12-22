@@ -356,7 +356,7 @@ class expContentArchiver
             $this->say( 'MOVED node ' . $nodeID . ' "' . $row['name'] . '" -> /' . $row['new_url'] );
             return expContentArchiveReport::MOVED;
         }
-        catch ( Exception $e )
+        catch ( Throwable $e )
         {
             $report->add( $row + array( 'action' => expContentArchiveReport::FAILED, 'note' => $e->getMessage() ) );
             $this->log( 'failed node ' . $candidate['node_id'] . ': ' . $e->getMessage() );
